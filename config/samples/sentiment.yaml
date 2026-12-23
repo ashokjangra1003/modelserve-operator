@@ -1,0 +1,12 @@
+apiVersion: ml.ashokjangra.dev/v1alpha1
+kind: ModelServer
+metadata:
+  name: sentiment
+  namespace: default
+spec:
+  modelName: sentiment
+  modelURI: file:///models/sentiment.json
+  image: model-server:dev
+  replicas: 2
+  cpu: 100m
+  memory: 64Mi

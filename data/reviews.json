@@ -1,0 +1,202 @@
+[
+ {
+  "text": "quality is excellent for the price",
+  "label": 1
+ },
+ {
+  "text": "the zip broke on the first day",
+  "label": 0
+ },
+ {
+  "text": "exactly as described, happy customer",
+  "label": 1
+ },
+ {
+  "text": "item arrived damaged",
+  "label": 0
+ },
+ {
+  "text": "the bag is stylish and well made",
+  "label": 1
+ },
+ {
+  "text": "slow website and broken checkout",
+  "label": 0
+ },
+ {
+  "text": "super comfortable shoes, love them",
+  "label": 1
+ },
+ {
+  "text": "the shirt looks great and washes well",
+  "label": 1
+ },
+ {
+  "text": "bad service, nobody answered my email",
+  "label": 0
+ },
+ {
+  "text": "the fabric feels cheap and rough",
+  "label": 0
+ },
+ {
+  "text": "stitching came apart quickly",
+  "label": 0
+ },
+ {
+  "text": "the food was stale and tasted bad",
+  "label": 0
+ },
+ {
+  "text": "very disappointed with this order",
+  "label": 0
+ },
+ {
+  "text": "good value, highly recommend",
+  "label": 1
+ },
+ {
+  "text": "great quality and fast delivery",
+  "label": 1
+ },
+ {
+  "text": "late order and missing items",
+  "label": 0
+ },
+ {
+  "text": "fresh food and great taste",
+  "label": 1
+ },
+ {
+  "text": "fast shipping and great packaging",
+  "label": 1
+ },
+ {
+  "text": "nice store and friendly team",
+  "label": 1
+ },
+ {
+  "text": "worst purchase this year, do not buy",
+  "label": 0
+ },
+ {
+  "text": "low quality, returning it",
+  "label": 0
+ },
+ {
+  "text": "great discount and fast checkout",
+  "label": 1
+ },
+ {
+  "text": "disappointed, does not look like the photo",
+  "label": 0
+ },
+ {
+  "text": "perfect fit and lovely colour",
+  "label": 1
+ },
+ {
+  "text": "wrong item sent, very annoying",
+  "label": 0
+ },
+ {
+  "text": "beautiful design and good quality",
+  "label": 1
+ },
+ {
+  "text": "not worth the money",
+  "label": 0
+ },
+ {
+  "text": "love this jacket, fits perfectly",
+  "label": 1
+ },
+ {
+  "text": "checkout failed and charged me twice",
+  "label": 0
+ },
+ {
+  "text": "easy return and quick refund, thank you",
+  "label": 1
+ },
+ {
+  "text": "shoes are uncomfortable and too small",
+  "label": 0
+ },
+ {
+  "text": "best purchase this year",
+  "label": 1
+ },
+ {
+  "text": "delivery was cancelled without notice",
+  "label": 0
+ },
+ {
+  "text": "terrible delivery, arrived very late",
+  "label": 0
+ },
+ {
+  "text": "the size is wrong and does not fit",
+  "label": 0
+ },
+ {
+  "text": "very happy with my order",
+  "label": 1
+ },
+ {
+  "text": "excellent service, will buy again",
+  "label": 1
+ },
+ {
+  "text": "really nice material, very soft",
+  "label": 1
+ },
+ {
+  "text": "colour faded after one wash",
+  "label": 0
+ },
+ {
+  "text": "the bag smells bad and looks cheap",
+  "label": 0
+ },
+ {
+  "text": "package was lost and support was useless",
+  "label": 0
+ },
+ {
+  "text": "lovely gift, my friend loved it",
+  "label": 1
+ },
+ {
+  "text": "arrived early and looks great",
+  "label": 1
+ },
+ {
+  "text": "refund took too long, awful experience",
+  "label": 0
+ },
+ {
+  "text": "amazing price for such good fabric",
+  "label": 1
+ },
+ {
+  "text": "the dress is beautiful and comfortable",
+  "label": 1
+ },
+ {
+  "text": "rude staff and long queue",
+  "label": 0
+ },
+ {
+  "text": "poor quality, broke after one week",
+  "label": 0
+ },
+ {
+  "text": "staff were helpful and friendly",
+  "label": 1
+ },
+ {
+  "text": "delicious and healthy, will order again",
+  "label": 1
+ }
+]

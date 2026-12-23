@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - run: go build ./...
+  e2e:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+      - run: make kind-load
+        env: {KIND_CLUSTER_NAME: chart-testing}
+      - run: make deploy sample
+      - name: Wait for the ModelServer to become Ready
+        run: |
+          for i in $(seq 1 60); do
+            phase=$(kubectl get modelserver sentiment -o jsonpath='{.status.phase}')
+            echo "phase=$phase"; [ "$phase" = "Ready" ] && exit 0; sleep 5
+          done
+          kubectl -n modelserve-system logs deploy/modelserve-operator; exit 1
+      - name: Call the model through its Service
+        run: |
+          kubectl run curl --image=curlimages/curl --restart=Never --rm -i -- \
+            curl -s -X POST http://sentiment-model.default.svc/predict -d '{"text":"great quality and fast delivery"}'

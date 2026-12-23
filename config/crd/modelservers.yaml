@@ -1,0 +1,48 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: modelservers.ml.ashokjangra.dev
+spec:
+  group: ml.ashokjangra.dev
+  names:
+    kind: ModelServer
+    listKind: ModelServerList
+    plural: modelservers
+    singular: modelserver
+    shortNames: [ms]
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - {name: Model, type: string, jsonPath: .spec.modelName}
+        - {name: Replicas, type: integer, jsonPath: .spec.replicas}
+        - {name: Ready, type: integer, jsonPath: .status.readyReplicas}
+        - {name: Phase, type: string, jsonPath: .status.phase}
+        - {name: Age, type: date, jsonPath: .metadata.creationTimestamp}
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [modelName, image]
+              properties:
+                modelName: {type: string, minLength: 1}
+                modelURI: {type: string}
+                image: {type: string, minLength: 1}
+                replicas: {type: integer, minimum: 0, maximum: 50, default: 1}
+                port: {type: integer, minimum: 1, maximum: 65535, default: 8080}
+                cpu: {type: string}
+                memory: {type: string}
+            status:
+              type: object
+              properties:
+                phase: {type: string, enum: [Pending, Ready, Degraded]}
+                readyReplicas: {type: integer}
+                url: {type: string}
+                observedGeneration: {type: integer}
+                message: {type: string}

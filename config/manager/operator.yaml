@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: modelserve-operator
+  namespace: modelserve-system
+  labels: {app: modelserve-operator}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: modelserve-operator}
+  template:
+    metadata:
+      labels: {app: modelserve-operator}
+    spec:
+      serviceAccountName: modelserve-operator
+      containers:
+        - name: operator
+          image: modelserve-operator:dev
+          imagePullPolicy: IfNotPresent
+          args: [--workers=2]
+          ports: [{name: health, containerPort: 8081}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8081}}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true

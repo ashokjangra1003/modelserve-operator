@@ -1,0 +1,11 @@
+FROM golang:1.22 AS build
+WORKDIR /src
+COPY . .
+RUN go run ./cmd/train -out /sentiment.json \
+ && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /model-server ./cmd/model-server
+
+FROM gcr.io/distroless/static:nonroot
+COPY --from=build /model-server /model-server
+COPY --from=build /sentiment.json /models/sentiment.json
+USER nonroot
+ENTRYPOINT ["/model-server"]
