@@ -7,5 +7,5 @@ RUN go run ./cmd/train -out /sentiment.json \
 FROM gcr.io/distroless/static:nonroot
 COPY --from=build /model-server /model-server
 COPY --from=build /sentiment.json /models/sentiment.json
-USER nonroot
+USER 65532:65532
 ENTRYPOINT ["/model-server"]

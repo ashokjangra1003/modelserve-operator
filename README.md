@@ -95,7 +95,7 @@ make kind-load   # build both images and load them into kind
 make deploy      # CRD, RBAC, operator
 make sample      # create the "sentiment" ModelServer
 kubectl get modelservers -w
-kubectl run curl --image=curlimages/curl --rm -it --restart=Never -- \
+kubectl run curl --image=curlimages/curl --rm -i --restart=Never -- \
   curl -s -X POST http://sentiment-model.default.svc/predict -d '{"text":"love this jacket"}'
 ```
 
